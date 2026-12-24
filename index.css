@@ -396,6 +396,11 @@ input {
     cursor: pointer;
 }
 
+.tipos p {
+    align-self: center;
+    margin: 0.25rem 0;
+}
+
 /* Cada muestra usa el color de sus caracteres en la contraseña. */
 .tipos span {
     padding: 0.1rem 0.45rem;
@@ -567,10 +572,6 @@ main > *,
     .campo > .suelto:has(:checked) {
         border-color: var(--borde);
         background: var(--panel);
-    }
-
-    .tipos label:last-child {
-        grid-column: 1 / -1;
     }
 
     .tipos span {

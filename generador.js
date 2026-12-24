@@ -3,14 +3,14 @@
     'use strict';
 
     const PALABRAS = typeof module === 'object' ? require('./palabras.js') : raiz.PALABRAS;
+    // Sin 0, O, 1, l ni I: se confunden al copiarlos a mano.
     const GRUPOS = {
-        minusculas: 'abcdefghijklmnopqrstuvwxyz',
-        mayusculas: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-        numeros: '0123456789',
+        minusculas: 'abcdefghijkmnopqrstuvwxyz',
+        mayusculas: 'ABCDEFGHJKLMNPQRSTUVWXYZ',
+        numeros: '23456789',
         simbolos: '!@#$%^&*-_?',
         especiales: 'ñÑáéíóúÁÉÍÓÚüÜçÇ¿¡'
     };
-    const CONFUSOS = /[0O1lI]/g;
 
     // Entero al azar en [0, max). Se descartan los valores sobrantes para que
     // todos los caracteres tengan exactamente la misma probabilidad.
@@ -26,7 +26,7 @@
     function gruposActivos(opciones) {
         return Object.keys(GRUPOS)
             .filter((nombre) => opciones[nombre])
-            .map((nombre) => opciones.sinConfusos ? GRUPOS[nombre].replace(CONFUSOS, '') : GRUPOS[nombre]);
+            .map((nombre) => GRUPOS[nombre]);
     }
 
     function sinTildes(texto) {
@@ -72,10 +72,10 @@
 
         if (opciones.completar) {
             const elegida = enteroAlAzar(total);
-            partes[elegida] += enteroAlAzar(10);
+            partes[elegida] += GRUPOS.numeros[enteroAlAzar(GRUPOS.numeros.length)];
             // Las mayúsculas van siempre en el mismo sitio: no suman fuerza.
             partes.forEach((parte, i) => { partes[i] = parte[0].toUpperCase() + parte.slice(1); });
-            bits += Math.log2(10 * total);
+            bits += Math.log2(GRUPOS.numeros.length * total);
         }
 
         const dato = limpiarDato(opciones.dato || '', opciones.especiales);

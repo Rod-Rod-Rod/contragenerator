@@ -9,7 +9,7 @@
     <meta name="description" content="Crea contraseñas seguras en tu navegador, sin registro.">
     <meta name="theme-color" content="#170E0D">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="index.css?v=11">
+    <link rel="stylesheet" href="index.css?v=12">
 </head>
 <body>
     <main>
@@ -60,10 +60,9 @@
                         <label data-solo="caracteres"><input type="checkbox" name="numeros" checked><span class="numero">123</span> Números</label>
                         <label data-solo="caracteres"><input type="checkbox" name="simbolos" checked><span class="simbolo">#$&amp;</span> Símbolos</label>
                         <label><input type="checkbox" name="especiales" checked><span>ñá¿</span> Especiales</label>
+                        <p>ñ, tildes, ü, ç, ¿ y ¡. Quítalos si un sitio no los acepta.</p>
                     </div>
                     <label class="suelto" data-solo="frase" hidden><input type="checkbox" name="completar" checked> Mayúsculas y un número (muchos sitios lo piden)</label>
-                    <label class="suelto" data-solo="caracteres"><input type="checkbox" name="sinConfusos"> <span>Sin caracteres que se confunden <span class="nowrap">(0 O, 1 l I)</span></span></label>
-                    <p class="ayuda">Especiales son ñ, tildes, ü, ç, ¿ y ¡. Si un sitio rechaza la contraseña, quítalos.</p>
                 </fieldset>
             </div>
 
@@ -93,7 +92,7 @@
     </footer>
 
     <script src="palabras.js?v=9"></script>
-    <script src="generador.js?v=9"></script>
+    <script src="generador.js?v=10"></script>
     <script src="index.js?v=14"></script>
 </body>
 </html>

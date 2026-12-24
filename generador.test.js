@@ -18,9 +18,9 @@ test('usa solo los tipos elegidos', () => {
     assert.match(generar({ numeros: true, longitud: 30 }).texto, /^\d{30}$/);
 });
 
-test('quita los caracteres que se confunden', () => {
+test('nunca usa caracteres que se confunden', () => {
     for (let i = 0; i < 200; i++) {
-        assert.doesNotMatch(generar({ ...TODO, longitud: 64, sinConfusos: true }).texto, /[0O1lI]/);
+        assert.doesNotMatch(generar({ ...TODO, longitud: 64 }).texto, /[0O1lI]/);
     }
 });
 
