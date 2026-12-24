@@ -513,6 +513,32 @@ main > *,
     opacity: 0.12;
 }
 
+/* La contraseña de una sola vez: solo queda encendido el botón de copiar */
+.unica .panel > .acciones,
+.unica .panel > .aviso {
+    opacity: 1;
+}
+
+.unica #otra {
+    opacity: 0.12;
+}
+
+.unica #copiar {
+    outline: 3px solid #FFF;
+    outline-offset: 4px;
+    animation: resaltar 1.4s ease-in-out infinite;
+}
+
+@keyframes resaltar {
+    50% { box-shadow: 0 0 0 10px rgb(255 255 255 / 0.12), 0 0 2.5rem var(--rojo); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .unica #copiar {
+        animation: none;
+    }
+}
+
 @media (max-width: 40rem) {
     .clave {
         --por-fila: 8;

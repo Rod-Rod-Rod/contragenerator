@@ -141,15 +141,19 @@
         for (const palabras of [['SON ', 'LAS ', '3:14'], hayPuerta ? ['SIEMPRE ', 'DICES ', 'QUE ', 'SÍ'] : ['AÚN ', 'NO ', 'HAY ', 'PUERTA']]) {
             mostrar(palabras, anterior, true, true);
             anterior = palabras.join('');
+            if (hayPuerta && !anterior.startsWith('SON')) break;
             await pausa(anterior.startsWith('SON') ? 3200 : 5500);
             if (turno !== escena) return;
         }
         $('dato').value = '';
-        crear(true);
-        if (!hayPuerta) return;
+        if (!hayPuerta) return crear(true);
+        // Se queda en el tablero hasta que la copien. Después todo sigue como siempre.
+        actual = 'siempre dices que sí';
+        $('copiar-texto').textContent = 'Copiar';
+        document.body.classList.add('unica');
         try { localStorage.setItem('circunferencia-ruta', 5); } catch { /* sin almacenamiento */ }
         $('aviso').classList.remove('oculto');
-        $('aviso').textContent = 'Eran veinte. Cuéntalos.';
+        $('aviso').textContent = 'Son veinte. Esta contraseña sale una sola vez.';
     }
 
     function mostrarAyudaLongitud(dato) {
@@ -167,7 +171,7 @@
 
     function crear(animar) {
         escena++;
-        document.body.classList.remove('apagada');
+        document.body.classList.remove('apagada', 'unica');
         const esFrase = modo() === 'frase';
         const cantidad = MODOS[modo()].valor;
         const opciones = { longitud: cantidad, palabras: cantidad, dato: $('dato').value };
@@ -224,6 +228,7 @@
             : 'No se pudo copiar. Selecciona la contraseña y cópiala a mano.';
         if (copiado) {
             temporizador = setTimeout(() => {
+                if (document.body.classList.contains('unica')) return crear(true);
                 $('copiar-texto').textContent = 'Copiar';
                 $('aviso').textContent = '';
             }, 2500);
