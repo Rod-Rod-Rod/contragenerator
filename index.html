@@ -7,17 +7,13 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
     <title>Creador de Contraseñas</title>
     <meta name="description" content="Crea contraseñas seguras en tu navegador, sin registro.">
-    <meta name="theme-color" content="#E4FDE1">
+    <meta name="theme-color" content="#170E0D">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="index.css?v=2">
-    <script src="tema.js?v=2"></script>
+    <link rel="stylesheet" href="index.css?v=3">
 </head>
 <body>
     <main>
-        <header>
-            <h1>Creador de Contraseñas</h1>
-            <button type="button" id="tema" class="tema"></button>
-        </header>
+        <h1>Creador de Contraseñas</h1>
 
         <section class="panel" aria-label="Tu contraseña">
             <p id="clave" class="clave" translate="no"></p>
@@ -48,11 +44,9 @@
             </fieldset>
 
             <div class="campo">
-                <div class="fila">
-                    <label for="longitud" id="longitud-nombre">Longitud</label>
-                    <output id="longitud-valor" for="longitud">16</output>
-                </div>
-                <input type="range" id="longitud" min="8" max="64" value="16">
+                <label for="longitud" id="longitud-nombre">Longitud</label>
+                <input type="number" id="longitud" min="8" max="64" value="16" step="1" inputmode="numeric" aria-describedby="longitud-ayuda">
+                <p id="longitud-ayuda" class="ayuda"></p>
             </div>
 
             <fieldset class="campo" id="solo-caracteres">
@@ -71,15 +65,27 @@
             </div>
 
             <div class="campo">
+                <label class="suelto"><input type="checkbox" name="especiales" checked> Con ñ, tildes y otros (ñ á ü ç ¿ ¡)</label>
+                <p class="ayuda">Algunos sitios no los aceptan. Si te rechazan la contraseña, quita esta opción.</p>
+            </div>
+
+            <div class="campo">
                 <label for="dato">Agrega un dato tuyo (opcional)</label>
                 <input type="text" id="dato" maxlength="30" placeholder="Luna" aria-describedby="dato-ayuda" autocapitalize="off" spellcheck="false">
                 <p id="dato-ayuda" class="ayuda">Un nombre, una mascota, un lugar. Se suma a la parte al azar y no cuenta para la fuerza, porque alguien podría adivinarlo.</p>
             </div>
         </form>
 
+        <details>
+            <summary>¿Cómo se calcula el tiempo para adivinarla?</summary>
+            <p id="calculo"></p>
+            <p>Imaginamos a alguien que ya sabe cómo funciona esta página y qué opciones elegiste, y prueba un billón de contraseñas por segundo (un millón de millones). En promedio acierta al recorrer la mitad.</p>
+            <p>Es una estimación. No sirve de nada si la repites en otro sitio y se filtra, o si la escribes en una página falsa.</p>
+        </details>
+
         <div class="consejo">
             <p>Se crea en tu navegador y no se envía a ningún lado. Usa una distinta en cada sitio y guárdala en un gestor de contraseñas.</p>
-            <p class="ayuda">El tiempo es un promedio, si alguien probara un billón de contraseñas por segundo. Aquí solo se recuerdan tus opciones y el tema, nunca la contraseña ni tu dato.</p>
+            <p>Aquí solo se recuerdan tus opciones, nunca la contraseña ni tu dato.</p>
         </div>
         <noscript><p>Activa JavaScript para crear contraseñas.</p></noscript>
     </main>
@@ -88,8 +94,8 @@
         <p>Creado por <a href="https://www.linkedin.com/in/rodrigo-andrés-yalibat-del-cid-38667b323" target="_blank" rel="noopener noreferrer">Rodrigo Yalibat</a>, estudiante de Ingeniería en Sistemas.</p>
     </footer>
 
-    <script src="palabras.js?v=2"></script>
-    <script src="generador.js?v=2"></script>
-    <script src="index.js?v=2"></script>
+    <script src="palabras.js?v=3"></script>
+    <script src="generador.js?v=3"></script>
+    <script src="index.js?v=3"></script>
 </body>
 </html>

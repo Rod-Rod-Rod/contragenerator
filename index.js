@@ -4,11 +4,11 @@
     const $ = (id) => document.getElementById(id);
     const formulario = $('opciones');
     const casillas = [...formulario.querySelectorAll('[type=checkbox]')];
-    const tipos = Object.keys(Generador.GRUPOS);
+    const tipos = Object.keys(Generador.GRUPOS).filter((tipo) => tipo !== 'especiales');
     const menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
     const MODOS = {
-        caracteres: { min: 8, max: 64, valor: 16, nombre: 'Longitud' },
-        frase: { min: 4, max: 10, valor: 7, nombre: 'Palabras' }
+        caracteres: { min: 8, max: 64, valor: 16, nombre: 'Longitud', unidad: 'caracteres' },
+        frase: { min: 4, max: 10, valor: 7, nombre: 'Palabras', unidad: 'palabras' }
     };
     let actual = '';
     let temporizador;
@@ -58,10 +58,10 @@
 
     function pintar(letra, caracter) {
         letra.textContent = caracter;
-        letra.className = /[0-9]/.test(caracter) ? 'numero' : /[a-z]/i.test(caracter) ? '' : 'simbolo';
+        letra.className = /[0-9]/.test(caracter) ? 'numero' : /\p{L}/u.test(caracter) ? '' : 'simbolo';
     }
 
-    // Cada grupo es una palabra o 4 caracteres. La separación es solo visual: no se copia.
+    // En modo frase cada grupo es una palabra, para no cortarla entre dos líneas.
     function mostrar(grupos, animar) {
         clearInterval(animacion);
         const letras = [];
@@ -96,6 +96,19 @@
         animacion = setInterval(avanzar, 35);
     }
 
+    function mostrarAyudaLongitud(dato) {
+        const { min, max, unidad } = MODOS[modo()];
+        $('longitud-ayuda').textContent = `De ${min} a ${max} ${unidad}.${dato ? ` Tu dato se suma aparte: +${dato.length} caracteres.` : ''}`;
+    }
+
+    function explicar(bits, cantidad) {
+        const ceros = Math.floor(bits * Math.log10(2));
+        const origen = modo() === 'frase'
+            ? `${cantidad} palabras al azar de una lista de 2048`
+            : `${cantidad} caracteres al azar de los tipos que elegiste`;
+        return `Tu contraseña usa ${origen}. Eso da más combinaciones que un 1 seguido de ${ceros} ceros.`;
+    }
+
     function crear(animar) {
         const esFrase = modo() === 'frase';
         const cantidad = MODOS[modo()].valor;
@@ -108,9 +121,10 @@
 
         mostrar(esFrase
             ? resultado.partes.map((parte, i, todas) => i < todas.length - 1 ? `${parte}-` : parte)
-            : actual.match(/.{1,4}/g), animar);
-        const extra = esFrase ? 'tu dato' : `${resultado.dato.length} de tu dato`;
-        $('longitud-valor').textContent = resultado.dato ? `${cantidad} + ${extra}` : cantidad;
+            : [actual], animar);
+        mostrarAyudaLongitud(resultado.dato);
+        $('longitud').removeAttribute('aria-invalid');
+        $('calculo').textContent = explicar(resultado.bits, cantidad);
         $('medidor').dataset.puntos = nivel.puntos;
         $('fuerza-texto').textContent = nivel.nombre;
         $('tiempo').textContent = Generador.tiempo(resultado.bits);
@@ -167,10 +181,30 @@
             $('aviso').textContent = 'Deja al menos un tipo de carácter.';
             return;
         }
-        if (control.id === 'longitud') MODOS[modo()].valor = Number(control.value);
+        if (control.id === 'longitud') {
+            // Mientras se escribe (por ejemplo el "1" de "16") se conserva la contraseña anterior.
+            if (!control.value || !control.validity.valid) {
+                control.setAttribute('aria-invalid', 'true');
+                return;
+            }
+            MODOS[modo()].valor = Number(control.value);
+        }
         if (control.name === 'modo') prepararModo();
         guardar();
         crear(control.name === 'modo');
+    });
+
+    // Al salir del campo, un número fuera de rango pasa al más cercano permitido.
+    $('longitud').addEventListener('change', (evento) => {
+        const control = evento.target;
+        if (control.value && control.validity.valid) return;
+        const ajuste = MODOS[modo()];
+        if (control.value) {
+            ajuste.valor = Math.min(ajuste.max, Math.max(ajuste.min, Math.round(Number(control.value))));
+        }
+        control.value = ajuste.valor;
+        guardar();
+        crear();
     });
 
     restaurar();

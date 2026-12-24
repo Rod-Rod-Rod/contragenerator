@@ -7,7 +7,8 @@
         minusculas: 'abcdefghijklmnopqrstuvwxyz',
         mayusculas: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
         numeros: '0123456789',
-        simbolos: '!@#$%^&*-_?'
+        simbolos: '!@#$%^&*-_?',
+        especiales: 'ñÑáéíóúÁÉÍÓÚüÜçÇ¿¡'
     };
     const CONFUSOS = /[0O1lI]/g;
 
@@ -28,9 +29,15 @@
             .map((nombre) => opciones.sinConfusos ? GRUPOS[nombre].replace(CONFUSOS, '') : GRUPOS[nombre]);
     }
 
-    // Muchos sitios rechazan tildes, eñes y espacios, así que se convierten o se quitan.
-    function limpiarDato(texto) {
+    function sinTildes(texto) {
         return texto.normalize('NFD').replace(/[^\x21-\x7e]/g, '');
+    }
+
+    // Quita espacios y emojis. Las eñes y tildes solo se quedan si se eligió incluirlas.
+    function limpiarDato(texto, especiales) {
+        return especiales
+            ? texto.normalize('NFC').replace(/[^\x21-\x7e\xa1-\xac\xae-\xff]/g, '')
+            : sinTildes(texto);
     }
 
     function generar(opciones) {
@@ -46,7 +53,7 @@
             azar = Array.from({ length: opciones.longitud }, () => todos[enteroAlAzar(todos.length)]).join('');
         } while (!grupos.every((grupo) => [...azar].some((c) => grupo.includes(c))));
 
-        const dato = limpiarDato(opciones.dato || '');
+        const dato = limpiarDato(opciones.dato || '', opciones.especiales);
         const posicion = enteroAlAzar(azar.length + 1);
         return {
             texto: azar.slice(0, posicion) + dato + azar.slice(posicion),
@@ -59,7 +66,8 @@
     // Frase de palabras al azar, por ejemplo "Rueda-Fraude4-Pais".
     function generarFrase(opciones) {
         const total = opciones.palabras;
-        const partes = Array.from({ length: total }, () => PALABRAS[enteroAlAzar(PALABRAS.length)]);
+        const partes = Array.from({ length: total }, () => PALABRAS[enteroAlAzar(PALABRAS.length)])
+            .map((palabra) => opciones.especiales ? palabra : sinTildes(palabra));
         let bits = total * Math.log2(PALABRAS.length);
 
         if (opciones.completar) {
@@ -70,7 +78,7 @@
             bits += Math.log2(10 * total);
         }
 
-        const dato = limpiarDato(opciones.dato || '');
+        const dato = limpiarDato(opciones.dato || '', opciones.especiales);
         if (dato) partes.splice(enteroAlAzar(total + 1), 0, dato);
         return { texto: partes.join('-'), partes, dato, bits: Math.floor(bits) };
     }
@@ -95,7 +103,7 @@
     }
 
     function nivel(bits) {
-        if (bits < 50) return { puntos: 1, nombre: 'Débil' };
+        if (bits < 60) return { puntos: 1, nombre: 'Débil' };
         if (bits < 70) return { puntos: 2, nombre: 'Aceptable' };
         if (bits < 90) return { puntos: 3, nombre: 'Fuerte' };
         return { puntos: 4, nombre: 'Muy fuerte' };

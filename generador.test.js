@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { GRUPOS, enteroAlAzar, limpiarDato, generar, generarFrase, tiempo, nivel } = require('./generador.js');
 
-const TODO = { minusculas: true, mayusculas: true, numeros: true, simbolos: true, longitud: 16 };
+const TODO = { minusculas: true, mayusculas: true, numeros: true, simbolos: true, especiales: true, longitud: 16 };
 
 test('respeta la longitud e incluye todos los tipos elegidos', () => {
     for (let longitud = 8; longitud <= 64; longitud++) {
@@ -31,8 +31,16 @@ test('el dato se agrega completo y no aumenta la fuerza', () => {
     assert.equal(con.bits, generar(TODO).bits);
 });
 
-test('limpia tildes, eñes, espacios y emojis del dato', () => {
-    assert.equal(limpiarDato(' Ñandú  Pérez 🐶'), 'NanduPerez');
+test('limpia el dato y respeta la ñ si se eligió', () => {
+    assert.equal(limpiarDato(' Ñandú  Pérez 🐶', false), 'NanduPerez');
+    assert.equal(limpiarDato(' N\u0303andú  Pérez 🐶', true), 'ÑandúPérez');
+});
+
+test('sin especiales no aparece ninguna ñ ni tilde', () => {
+    for (let i = 0; i < 300; i++) {
+        assert.match(generar({ ...TODO, especiales: false, longitud: 64 }).texto, /^[\x21-\x7e]+$/);
+        assert.match(generarFrase({ palabras: 10 }).texto, /^[a-z-]+$/);
+    }
 });
 
 test('falla si no hay ningún tipo elegido', () => {
@@ -50,10 +58,12 @@ test('niveles de fuerza', () => {
     assert.equal(nivel(generar(TODO).bits).nombre, 'Muy fuerte');
 });
 
-test('la lista tiene 2048 palabras distintas y sin tildes', () => {
+test('la lista tiene 2048 palabras distintas, también al quitar tildes', () => {
     const palabras = require('./palabras.js');
     assert.equal(new Set(palabras).size, 2048);
-    assert.ok(palabras.every((p) => /^[a-z]{3,8}$/.test(p)));
+    assert.ok(palabras.every((p) => /^[a-záéíóúüñ]{3,8}$/.test(p)));
+    assert.equal(new Set(palabras.map((p) => limpiarDato(p, false))).size, 2048);
+    assert.ok(palabras.includes('muñeca'));
 });
 
 test('la frase tiene las palabras pedidas, mayúsculas y un número', () => {
