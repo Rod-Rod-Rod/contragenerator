@@ -9,7 +9,7 @@
     <meta name="description" content="Crea contraseñas seguras en tu navegador, sin registro.">
     <meta name="theme-color" content="#170E0D">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="index.css?v=3">
+    <link rel="stylesheet" href="index.css?v=4">
 </head>
 <body>
     <main>
@@ -43,25 +43,27 @@
                 </div>
             </fieldset>
 
-            <div class="campo">
-                <label for="longitud" id="longitud-nombre">Longitud</label>
-                <input type="number" id="longitud" min="8" max="64" value="16" step="1" inputmode="numeric" aria-describedby="longitud-ayuda">
-                <p id="longitud-ayuda" class="ayuda"></p>
-            </div>
-
-            <fieldset class="campo" id="solo-caracteres">
-                <legend>Qué incluye</legend>
-                <div class="tipos">
-                    <label><input type="checkbox" name="minusculas" checked><span>abc</span> Minúsculas</label>
-                    <label><input type="checkbox" name="mayusculas" checked><span>ABC</span> Mayúsculas</label>
-                    <label><input type="checkbox" name="numeros" checked><span class="numero">123</span> Números</label>
-                    <label><input type="checkbox" name="simbolos" checked><span class="simbolo">#$&amp;</span> Símbolos</label>
+            <div class="juntos">
+                <div class="campo">
+                    <label for="longitud" id="longitud-nombre">Longitud</label>
+                    <input type="number" id="longitud" min="8" max="64" value="16" step="1" inputmode="numeric" aria-describedby="longitud-ayuda">
+                    <p id="longitud-ayuda" class="ayuda"></p>
                 </div>
-                <label class="suelto"><input type="checkbox" name="sinConfusos"> <span>Sin caracteres que se confunden <span class="nowrap">(0 O, 1 l I)</span></span></label>
-            </fieldset>
 
-            <div class="campo" id="solo-frase" hidden>
-                <label class="suelto"><input type="checkbox" name="completar" checked> Con mayúsculas y un número (muchos sitios lo piden)</label>
+                <fieldset class="campo" id="solo-caracteres">
+                    <legend>Qué incluye</legend>
+                    <div class="tipos">
+                        <label><input type="checkbox" name="minusculas" checked><span>abc</span> Minúsculas</label>
+                        <label><input type="checkbox" name="mayusculas" checked><span>ABC</span> Mayúsculas</label>
+                        <label><input type="checkbox" name="numeros" checked><span class="numero">123</span> Números</label>
+                        <label><input type="checkbox" name="simbolos" checked><span class="simbolo">#$&amp;</span> Símbolos</label>
+                    </div>
+                    <label class="suelto"><input type="checkbox" name="sinConfusos"> <span>Sin caracteres que se confunden <span class="nowrap">(0 O, 1 l I)</span></span></label>
+                </fieldset>
+
+                <div class="campo" id="solo-frase" hidden>
+                    <label class="suelto"><input type="checkbox" name="completar" checked> Con mayúsculas y un número (muchos sitios lo piden)</label>
+                </div>
             </div>
 
             <div class="campo">
@@ -94,8 +96,8 @@
         <p>Creado por <a href="https://www.linkedin.com/in/rodrigo-andrés-yalibat-del-cid-38667b323" target="_blank" rel="noopener noreferrer">Rodrigo Yalibat</a>, estudiante de Ingeniería en Sistemas.</p>
     </footer>
 
-    <script src="palabras.js?v=3"></script>
-    <script src="generador.js?v=3"></script>
-    <script src="index.js?v=3"></script>
+    <script src="palabras.js?v=4"></script>
+    <script src="generador.js?v=4"></script>
+    <script src="index.js?v=4"></script>
 </body>
 </html>
