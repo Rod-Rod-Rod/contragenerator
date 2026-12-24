@@ -50,8 +50,9 @@
         control.max = max;
         control.value = valor;
         $('longitud-nombre').textContent = nombre;
-        $('solo-caracteres').hidden = modo() !== 'caracteres';
-        $('solo-frase').hidden = modo() !== 'frase';
+        for (const parte of formulario.querySelectorAll('[data-solo]')) {
+            parte.hidden = parte.dataset.solo !== modo();
+        }
     }
 
     /* Contraseña en pantalla */
