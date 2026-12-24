@@ -56,6 +56,7 @@ test('el azar cubre todo el rango de forma pareja', () => {
 test('niveles de fuerza', () => {
     assert.equal(nivel(generar({ ...TODO, longitud: 8 }).bits).nombre, 'Débil');
     assert.equal(nivel(generar(TODO).bits).nombre, 'Muy fuerte');
+    assert.deepEqual([0, 40, 60, 70, 80, 95, 115, 160, 416].map((b) => nivel(b).puntos), [1, 2, 3, 4, 5, 6, 7, 8, 8]);
 });
 
 test('la lista tiene 2048 palabras distintas, también al quitar tildes', () => {
@@ -87,5 +88,7 @@ test('tiempo para adivinarla', () => {
     assert.equal(tiempo(30), 'menos de un segundo');
     assert.equal(tiempo(48), '2 minutos');
     assert.equal(tiempo(83), '153 mil años');
-    assert.equal(tiempo(120), 'miles de millones de años');
+    assert.equal(tiempo(100), 'miles de millones de años');
+    assert.equal(tiempo(120), 'billones de años');
+    assert.equal(tiempo(400), 'trillones de años o más');
 });

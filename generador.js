@@ -99,14 +99,25 @@
         if (anios < 1000) return contar(anios, 'año', 'años');
         if (anios < 1e6) return `${Math.round(anios / 1000)} mil años`;
         if (anios < 1e9) return contar(anios / 1e6, 'millón de años', 'millones de años');
-        return 'miles de millones de años';
+        if (anios < 1e12) return 'miles de millones de años';
+        if (anios < 1e18) return 'billones de años';
+        return 'trillones de años o más';
     }
 
+    const NIVELES = [
+        [40, 'Muy débil'],
+        [60, 'Débil'],
+        [70, 'Aceptable'],
+        [80, 'Buena'],
+        [95, 'Fuerte'],
+        [115, 'Muy fuerte'],
+        [160, 'Extrema'],
+        [Infinity, 'Blindada']
+    ];
+
     function nivel(bits) {
-        if (bits < 60) return { puntos: 1, nombre: 'Débil' };
-        if (bits < 70) return { puntos: 2, nombre: 'Aceptable' };
-        if (bits < 90) return { puntos: 3, nombre: 'Fuerte' };
-        return { puntos: 4, nombre: 'Muy fuerte' };
+        const i = NIVELES.findIndex(([limite]) => bits < limite);
+        return { puntos: i + 1, nombre: NIVELES[i][1] };
     }
 
     const api = { GRUPOS, enteroAlAzar, limpiarDato, generar, generarFrase, tiempo, nivel };

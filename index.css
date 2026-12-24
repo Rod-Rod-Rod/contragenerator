@@ -117,20 +117,30 @@ p {
 }
 
 .medidor i {
-    width: 2rem;
+    width: clamp(0.8rem, 4vw, 1.75rem);
     height: 0.4rem;
     border-radius: 1rem;
     background: #5A4643;
 }
 
-.medidor[data-puntos='1'] i:nth-child(-n+1),
-.medidor[data-puntos='2'] i:nth-child(-n+2) {
-    background: var(--naranja);
-}
+.medidor[data-puntos='1'] { --nivel: #FF6B5E; }
+.medidor[data-puntos='2'] { --nivel: #FF6B5E; }
+.medidor[data-puntos='3'] { --nivel: #FF9F66; }
+.medidor[data-puntos='4'] { --nivel: #F2CF63; }
+.medidor[data-puntos='5'] { --nivel: #B5DB6C; }
+.medidor[data-puntos='6'] { --nivel: #74D68F; }
+.medidor[data-puntos='7'] { --nivel: #74D68F; }
+.medidor[data-puntos='8'] { --nivel: #74D68F; }
 
+.medidor[data-puntos='1'] i:nth-child(-n+1),
+.medidor[data-puntos='2'] i:nth-child(-n+2),
 .medidor[data-puntos='3'] i:nth-child(-n+3),
-.medidor[data-puntos='4'] i {
-    background: var(--verde);
+.medidor[data-puntos='4'] i:nth-child(-n+4),
+.medidor[data-puntos='5'] i:nth-child(-n+5),
+.medidor[data-puntos='6'] i:nth-child(-n+6),
+.medidor[data-puntos='7'] i:nth-child(-n+7),
+.medidor[data-puntos='8'] i:nth-child(-n+8) {
+    background: var(--nivel);
 }
 
 .tiempo {
