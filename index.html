@@ -9,7 +9,7 @@
     <meta name="description" content="Crea contraseñas seguras en tu navegador, sin registro.">
     <meta name="theme-color" content="#170E0D">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="index.css?v=8">
+    <link rel="stylesheet" href="index.css?v=9">
 </head>
 <body>
     <main>
@@ -54,16 +54,16 @@
 
                 <fieldset class="campo">
                     <legend>Qué incluye</legend>
-                    <div class="tipos" data-solo="caracteres">
-                        <label><input type="checkbox" name="minusculas" checked><span>abc</span> Minúsculas</label>
-                        <label><input type="checkbox" name="mayusculas" checked><span>ABC</span> Mayúsculas</label>
-                        <label><input type="checkbox" name="numeros" checked><span class="numero">123</span> Números</label>
-                        <label><input type="checkbox" name="simbolos" checked><span class="simbolo">#$&amp;</span> Símbolos</label>
+                    <div class="tipos">
+                        <label data-solo="caracteres"><input type="checkbox" name="minusculas" checked><span>abc</span> Minúsculas</label>
+                        <label data-solo="caracteres"><input type="checkbox" name="mayusculas" checked><span>ABC</span> Mayúsculas</label>
+                        <label data-solo="caracteres"><input type="checkbox" name="numeros" checked><span class="numero">123</span> Números</label>
+                        <label data-solo="caracteres"><input type="checkbox" name="simbolos" checked><span class="simbolo">#$&amp;</span> Símbolos</label>
+                        <label><input type="checkbox" name="especiales" checked><span>ñá¿</span> Especiales</label>
                     </div>
                     <label class="suelto" data-solo="frase" hidden><input type="checkbox" name="completar" checked> Mayúsculas y un número (muchos sitios lo piden)</label>
-                    <label class="suelto"><input type="checkbox" name="especiales" checked> <span>Letras con ñ, tildes y otros <span class="nowrap">(ñ á ü ç ¿ ¡)</span></span></label>
                     <label class="suelto" data-solo="caracteres"><input type="checkbox" name="sinConfusos"> <span>Sin caracteres que se confunden <span class="nowrap">(0 O, 1 l I)</span></span></label>
-                    <p class="ayuda">Si un sitio rechaza la contraseña, quita la ñ y las tildes.</p>
+                    <p class="ayuda">Especiales son ñ, tildes, ü, ç, ¿ y ¡. Si un sitio rechaza la contraseña, quítalos.</p>
                 </fieldset>
             </div>
 
@@ -92,8 +92,8 @@
         <p>Creado por <a href="https://www.linkedin.com/in/rodrigo-andrés-yalibat-del-cid-38667b323" target="_blank" rel="noopener noreferrer">Rodrigo Yalibat</a>, estudiante de Ingeniería en Sistemas.</p>
     </footer>
 
-    <script src="palabras.js?v=8"></script>
-    <script src="generador.js?v=8"></script>
-    <script src="index.js?v=8"></script>
+    <script src="palabras.js?v=9"></script>
+    <script src="generador.js?v=9"></script>
+    <script src="index.js?v=9"></script>
 </body>
 </html>
