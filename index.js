@@ -123,11 +123,16 @@
         try { return localStorage.getItem(clave); } catch { return null; }
     }
 
-    // Quien ya tiene la carta y da la hora como dato recibe la frase de la puerta, si ya la encontró.
-    async function recibirHora() {
+    // El texto de la carta, con o sin mayúsculas, tildes y punto final.
+    function esTextoDeCarta(texto) {
+        return texto.normalize('NFD').replace(/[\u0300-\u036f.]/g, '').toLowerCase().trim().replace(/\s+/g, ' ') === 'la bola siempre vuelve';
+    }
+
+    // Si el dato es ese texto, el tablero da la frase de la puerta a quien ya la encontró.
+    async function recibirTexto() {
         const turno = ++escena;
         const hayPuerta = leer('circunferencia-puerta') === 'si';
-        await pausa(700); // por si el dato sigue, como "3145"
+        await pausa(700); // por si el dato sigue
         if (turno !== escena) return;
         let anterior = '';
         $('dato').blur();
@@ -246,7 +251,7 @@
         if (control.name === 'modo') prepararModo();
         guardar();
         crear(control.id !== 'dato');
-        if (control.id === 'dato' && /^3:?14$/.test(control.value.trim()) && leer('circunferencia-ruta') >= 3) recibirHora();
+        if (control.id === 'dato' && esTextoDeCarta(control.value)) recibirTexto();
     });
 
     // Al salir del campo, un número fuera de rango pasa al más cercano permitido.
