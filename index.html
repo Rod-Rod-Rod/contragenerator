@@ -2,22 +2,73 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bloquea cualquier conexión a otros sitios: la contraseña no puede salir de la página. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
     <title>Creador de Contraseñas</title>
+    <meta name="description" content="Crea contraseñas seguras en tu navegador, sin registro.">
+    <meta name="theme-color" content="#E4FDE1">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <div class="container">
+    <main>
         <h1>Creador de Contraseñas</h1>
-        <div class="buttons">
-            <button onclick="window.location.href='simple.html'">Contraseña Simple</button>
-            <button onclick="window.location.href='datos.html'">Contraseña con un dato personalizado</button>
-            <button onclick="window.location.href='definido.html'">Contraseña con longitud personalizada</button>
-        </div>
-    </div>
-    <br>
-    <div class="info-creator">
-        <p><strong>Sobre el creador:</strong> Este sitio fue creado por <a href="https://www.linkedin.com/in/rodrigo-andrés-yalibat-del-cid-38667b323" target="_blank">Rodrigo Yalibat</a>, estudiante de Ingeniería en Sistemas, con el objetivo de facilitar la generación de contraseñas seguras.</p>
-    </div>
+
+        <section class="panel" aria-label="Tu contraseña">
+            <p id="clave" class="clave" translate="no"></p>
+
+            <div class="fuerza">
+                <div id="medidor" class="medidor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <span id="fuerza-texto"></span>
+            </div>
+
+            <div class="acciones">
+                <button type="button" id="copiar" class="principal">
+                    <img src="guardado.png" alt="" width="20" height="20">
+                    <span id="copiar-texto">Copiar</span>
+                </button>
+                <button type="button" id="otra">Crear otra</button>
+            </div>
+            <p id="aviso" class="aviso" role="status"></p>
+        </section>
+
+        <form id="opciones" autocomplete="off">
+            <div class="campo">
+                <div class="fila">
+                    <label for="longitud">Longitud</label>
+                    <output id="longitud-valor" for="longitud">16</output>
+                </div>
+                <input type="range" id="longitud" min="8" max="64" value="16">
+            </div>
+
+            <fieldset class="campo">
+                <legend>Qué incluye</legend>
+                <div class="tipos">
+                    <label><input type="checkbox" name="minusculas" checked><span>abc</span> Minúsculas</label>
+                    <label><input type="checkbox" name="mayusculas" checked><span>ABC</span> Mayúsculas</label>
+                    <label><input type="checkbox" name="numeros" checked><span class="numero">123</span> Números</label>
+                    <label><input type="checkbox" name="simbolos" checked><span class="simbolo">#$&amp;</span> Símbolos</label>
+                </div>
+                <label class="suelto"><input type="checkbox" name="sinConfusos"> <span>Sin caracteres que se confunden <span class="nowrap">(0 O, 1 l I)</span></span></label>
+            </fieldset>
+
+            <div class="campo">
+                <label for="dato">Agrega un dato tuyo (opcional)</label>
+                <input type="text" id="dato" maxlength="30" placeholder="Luna" aria-describedby="dato-ayuda" autocapitalize="off" spellcheck="false">
+                <p id="dato-ayuda" class="ayuda">Un nombre, una mascota, un lugar. Se suma a los caracteres al azar y no cuenta para la fuerza, porque alguien podría adivinarlo.</p>
+            </div>
+        </form>
+
+        <p class="consejo">Se crea en tu navegador y no se envía a ningún lado. Usa una distinta en cada sitio y guárdala en un gestor de contraseñas.</p>
+        <noscript><p>Activa JavaScript para crear contraseñas.</p></noscript>
+    </main>
+
+    <footer>
+        <p>Creado por <a href="https://www.linkedin.com/in/rodrigo-andrés-yalibat-del-cid-38667b323" target="_blank" rel="noopener noreferrer">Rodrigo Yalibat</a>, estudiante de Ingeniería en Sistemas.</p>
+    </footer>
+
+    <script src="generador.js"></script>
+    <script src="index.js"></script>
 </body>
 </html>

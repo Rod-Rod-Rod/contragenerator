@@ -1,0 +1,51 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const { GRUPOS, enteroAlAzar, limpiarDato, generar, nivel } = require('./generador.js');
+
+const TODO = { minusculas: true, mayusculas: true, numeros: true, simbolos: true, longitud: 16 };
+
+test('respeta la longitud e incluye todos los tipos elegidos', () => {
+    for (let longitud = 8; longitud <= 64; longitud++) {
+        const { texto } = generar({ ...TODO, longitud });
+        assert.equal(texto.length, longitud);
+        for (const grupo of Object.values(GRUPOS)) {
+            assert.ok([...texto].some((c) => grupo.includes(c)));
+        }
+    }
+});
+
+test('usa solo los tipos elegidos', () => {
+    assert.match(generar({ numeros: true, longitud: 30 }).texto, /^\d{30}$/);
+});
+
+test('quita los caracteres que se confunden', () => {
+    for (let i = 0; i < 200; i++) {
+        assert.doesNotMatch(generar({ ...TODO, longitud: 64, sinConfusos: true }).texto, /[0O1lI]/);
+    }
+});
+
+test('el dato se agrega completo y no aumenta la fuerza', () => {
+    const con = generar({ ...TODO, dato: 'Luna' });
+    assert.ok(con.texto.includes('Luna'));
+    assert.equal(con.texto.length, 20);
+    assert.equal(con.bits, generar(TODO).bits);
+});
+
+test('limpia tildes, eñes, espacios y emojis del dato', () => {
+    assert.equal(limpiarDato(' Ñandú  Pérez 🐶'), 'NanduPerez');
+});
+
+test('falla si no hay ningún tipo elegido', () => {
+    assert.throws(() => generar({ longitud: 16 }), RangeError);
+});
+
+test('el azar cubre todo el rango de forma pareja', () => {
+    const conteo = new Array(10).fill(0);
+    for (let i = 0; i < 100000; i++) conteo[enteroAlAzar(10)]++;
+    for (const n of conteo) assert.ok(n > 9000 && n < 11000);
+});
+
+test('niveles de fuerza', () => {
+    assert.equal(nivel(generar({ ...TODO, longitud: 8 }).bits).nombre, 'Débil');
+    assert.equal(nivel(generar(TODO).bits).nombre, 'Muy fuerte');
+});
