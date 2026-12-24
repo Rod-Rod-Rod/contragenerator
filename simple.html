@@ -2,55 +2,11 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contraseña Simple</title>
-    <link rel="stylesheet" href="contras.css">
+    <!-- Esta página ahora es parte de index.html. Se queda para no romper enlaces viejos. -->
+    <meta http-equiv="refresh" content="0; url=./index.html">
+    <title>Creador de Contraseñas</title>
 </head>
 <body>
-    <div class="container">
-        <h1>Contraseña Simple</h1>
-        <div>
-            <button onclick="generateSimplePassword()">Generar Contraseña Simple</button>
-        </div>
-        <div id="password-display" style="margin-top: 20px;">
-            <span id="generated-password" style="flex: 1; font-size: 24px; font-weight: bold;">Genera tu contraseña aquí</span>
-            <img id="copy-button" src="guardado.png" alt="Copiar Contraseña" style="width: 30px; height: 30px; cursor: pointer; display: none;" onclick="copyPassword()">
-        </div>
-        <div class="buttons">
-            <button onclick="window.location.href='index.html'">Regresar al Inicio</button>
-        </div>
-    </div>
-    <br>
-    <div class="info-creator">
-        <p><strong>Sobre el creador:</strong> Este sitio fue creado por <a href="https://www.linkedin.com/in/rodrigo-andrés-yalibat-del-cid-38667b323" target="_blank">Rodrigo Yalibat</a>, estudiante de Ingeniería en Sistemas, con el objetivo de facilitar la generación de contraseñas seguras.</p>
-    </div>
-    <script>
-        function generateSimplePassword() {
-            const characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&';
-            let password = '';
-            const passwordLength = 8;
-            for (let i = 0; i < passwordLength; i++) {
-                const randomIndex = Math.floor(Math.random() * characters.length);
-                password += characters[randomIndex];
-            }
-
-            const passwordSpan = document.getElementById('generated-password');
-            passwordSpan.textContent = password;
-
-            const copyButton = document.getElementById('copy-button');
-            copyButton.style.display = 'inline';
-        }
-
-        function copyPassword() {
-            const passwordText = document.getElementById('generated-password').textContent;
-            const textArea = document.createElement('textarea');
-            textArea.value = passwordText;
-            document.body.appendChild(textArea);
-            textArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textArea);
-            alert('Contraseña copiada al portapapeles!');
-        }
-    </script>
+    <p><a href="./index.html">Ir al Creador de Contraseñas</a></p>
 </body>
 </html>
