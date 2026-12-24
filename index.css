@@ -81,18 +81,96 @@ p {
 }
 
 .clave {
-    word-break: break-all;
-    min-height: 1.3em;
-    font: 500 clamp(1.75rem, 7.5vw, 3rem)/1.3 var(--mono);
+    --por-fila: 16;
+    --alto: 1.5em;
+    margin: 0 -2px;
+    font: 500 clamp(1.6rem, 4.4vw, 2.1rem)/1.5 var(--mono);
+}
+
+.grupo {
+    display: block;
+}
+
+/* Tarjeta con la raya del doblez detrás de la letra, para que se lea completa. */
+.letra {
+    position: relative;
+    display: inline-block;
+    width: calc(100% / var(--por-fila) - 4.1px);
+    height: var(--alto);
+    margin: 2px;
+    border-radius: 0.15em;
+    background: linear-gradient(#3F2B27 calc(50% - 0.5px), #211512 calc(50% - 0.5px) calc(50% + 0.5px), #33221F calc(50% + 0.5px));
+    text-align: center;
+    vertical-align: top;
+}
+
+.clave.frase {
+    font-size: clamp(1.15rem, 5.2vw, 1.75rem);
 }
 
 .frase .grupo {
     display: inline-block;
     max-width: 100%;
+    vertical-align: top;
 }
 
-.clave.frase {
-    font-size: clamp(1.5rem, 6vw, 2.25rem);
+.frase .letra {
+    width: 0.86em;
+    margin: 2px 1px;
+}
+
+.letra.girando {
+    color: transparent;
+}
+
+.mitad {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: calc(50% - 0.5px);
+    overflow: hidden;
+    font-style: normal;
+    backface-visibility: hidden;
+    pointer-events: none;
+}
+
+.mitad::before {
+    content: attr(data-letra);
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: var(--alto);
+}
+
+.arriba {
+    top: 0;
+    border-radius: 0.15em 0.15em 0 0;
+    background: #3F2B27;
+    transform-origin: bottom;
+}
+
+.arriba::before {
+    top: 0;
+}
+
+.abajo {
+    bottom: 0;
+    border-radius: 0 0 0.15em 0.15em;
+    background: #33221F;
+    transform-origin: top;
+}
+
+.abajo::before {
+    bottom: 0;
+}
+
+.cae,
+.llega {
+    z-index: 1;
+}
+
+.mitad.texto {
+    color: var(--menta);
 }
 
 .numero {
@@ -418,13 +496,77 @@ a {
     pointer-events: none;
 }
 
-@media (max-width: 28rem) {
+@media (max-width: 40rem) {
+    .clave {
+        --por-fila: 8;
+    }
+
+    .clave:not(.frase) {
+        font-size: clamp(1.5rem, 7.5vw, 2.4rem);
+    }
+
+    main {
+        padding: 1.25rem 1rem 2.5rem;
+    }
+
+    h1 {
+        margin-bottom: 1rem;
+    }
+
+    .panel {
+        padding: 1rem;
+    }
+
+    form,
+    .juntos {
+        gap: 1.75rem;
+    }
+
+    /* La cantidad queda al lado de su nombre. */
+    .juntos > .campo:first-child {
+        display: grid;
+        grid-template-columns: 1fr 6rem;
+        align-items: center;
+    }
+
+    [type='number'] {
+        grid-area: 1 / 2 / 3 / 3;
+        margin: 0;
+        text-align: center;
+        font-size: 1.35rem;
+    }
+
+    /* Botones completos para tocar con el dedo. */
     .tipos {
-        column-gap: 0.5rem;
+        gap: 0.5rem;
+        margin: 0.75rem 0 0.5rem;
+    }
+
+    .tipos label,
+    .campo > .suelto {
+        min-height: 3.25rem;
+        padding: 0.5rem 0.75rem;
+        border: 2px solid var(--linea);
+        border-radius: 0.75rem;
+        background: var(--campo);
+    }
+
+    .tipos label:has(:checked),
+    .campo > .suelto:has(:checked) {
+        border-color: var(--borde);
+        background: var(--panel);
+    }
+
+    .tipos label:last-child {
+        grid-column: 1 / -1;
     }
 
     .tipos span {
         display: none;
+    }
+
+    .campo > .suelto {
+        margin-bottom: 0.75rem;
     }
 }
 

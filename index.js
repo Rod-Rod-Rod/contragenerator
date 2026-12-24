@@ -12,7 +12,6 @@
     };
     let actual = '';
     let temporizador;
-    let animacion;
 
     const modo = () => formulario.elements.modo.value;
 
@@ -55,16 +54,14 @@
         }
     }
 
-    /* Contraseña en pantalla */
+    /* Contraseña en pantalla: un tablero de tarjetas partidas a la mitad */
 
-    function pintar(letra, caracter) {
-        letra.textContent = caracter;
-        letra.className = /[0-9]/.test(caracter) ? 'numero' : /\p{L}/u.test(caracter) ? '' : 'simbolo';
-    }
+    const clase = (caracter) => /[0-9]/.test(caracter) ? 'numero' : /\p{L}/u.test(caracter) ? 'texto' : 'simbolo';
+    const pausa = (ms) => new Promise((listo) => setTimeout(listo, ms));
 
     // En modo frase cada grupo es una palabra, para no cortarla entre dos líneas.
-    function mostrar(grupos, animar) {
-        clearInterval(animacion);
+    function mostrar(grupos, anterior, animar) {
+        const antes = [...anterior];
         const letras = [];
         $('clave').classList.toggle('frase', modo() === 'frase');
         $('clave').replaceChildren(...grupos.map((texto) => {
@@ -72,29 +69,53 @@
             grupo.className = 'grupo';
             for (const caracter of texto) {
                 const letra = document.createElement('span');
-                pintar(letra, caracter);
+                letra.className = `letra ${clase(caracter)}`;
+                letra.textContent = caracter;
                 letras.push([letra, caracter]);
                 grupo.append(letra);
             }
             return grupo;
         }));
-        if (animar && !menosMovimiento.matches) revolver(letras);
+        if (!animar || menosMovimiento.matches) return;
+        const retraso = Math.min(45, 800 / letras.length);
+        letras.forEach(([letra, caracter], i) => voltear(letra, antes[i] || '', caracter, i * retraso));
     }
 
-    // Las letras giran y se van fijando de izquierda a derecha.
-    function revolver(letras) {
+    // La mitad de arriba cae y descubre la letra nueva. Pasa por dos al azar antes de llegar.
+    async function voltear(letra, inicio, final, espera) {
         const muestra = Object.values(Generador.GRUPOS).join('');
-        const pasos = 10;
-        let paso = 0;
-        const avanzar = () => {
-            const fijas = letras.length * paso / pasos;
-            letras.forEach(([letra, caracter], i) => {
-                pintar(letra, i < fijas ? caracter : muestra[Generador.enteroAlAzar(muestra.length)]);
-            });
-            if (paso++ === pasos) clearInterval(animacion);
+        const alAzar = () => muestra[Generador.enteroAlAzar(muestra.length)];
+        const poner = (capa, caracter) => {
+            capa.dataset.letra = caracter;
+            capa.classList.remove('numero', 'texto', 'simbolo');
+            capa.classList.add(clase(caracter));
         };
-        avanzar();
-        animacion = setInterval(avanzar, 35);
+        const [arriba, abajo, cae, llega] = ['arriba', 'abajo', 'arriba cae', 'abajo llega'].map((lado) => {
+            const capa = document.createElement('i');
+            capa.className = `mitad ${lado}`;
+            poner(capa, inicio);
+            return capa;
+        });
+        letra.classList.add('girando');
+        letra.append(arriba, abajo, cae, llega);
+        await pausa(espera);
+
+        let vieja = inicio;
+        for (const [nueva, duracion] of [[alAzar(), 170], [alAzar(), 200], [final, 380]]) {
+            if (!letra.isConnected) return; // ya se creó otra contraseña
+            poner(arriba, nueva);
+            poner(abajo, vieja);
+            poner(cae, vieja);
+            poner(llega, nueva);
+            const media = duracion / 2;
+            cae.animate({ transform: ['perspective(8em) rotateX(0)', 'perspective(8em) rotateX(-90deg)'] },
+                { duration: media, easing: 'ease-in', fill: 'both' });
+            await llega.animate({ transform: ['perspective(8em) rotateX(90deg)', 'perspective(8em) rotateX(0)'] },
+                { duration: media, delay: media, easing: 'ease-out', fill: 'both' }).finished;
+            vieja = nueva;
+        }
+        letra.classList.remove('girando');
+        for (const capa of [arriba, abajo, cae, llega]) capa.remove();
     }
 
     function mostrarAyudaLongitud(dato) {
@@ -118,11 +139,12 @@
 
         const resultado = esFrase ? Generador.generarFrase(opciones) : Generador.generar(opciones);
         const nivel = Generador.nivel(resultado.bits);
+        const anterior = actual;
         actual = resultado.texto;
 
         mostrar(esFrase
             ? resultado.partes.map((parte, i, todas) => i < todas.length - 1 ? `${parte}-` : parte)
-            : [actual], animar);
+            : [actual], anterior, animar);
         mostrarAyudaLongitud(resultado.dato);
         $('longitud').removeAttribute('aria-invalid');
         $('calculo').textContent = explicar(resultado.bits, cantidad);
@@ -192,7 +214,7 @@
         }
         if (control.name === 'modo') prepararModo();
         guardar();
-        crear(control.name === 'modo');
+        crear(control.id !== 'dato');
     });
 
     // Al salir del campo, un número fuera de rango pasa al más cercano permitido.
