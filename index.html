@@ -9,11 +9,15 @@
     <meta name="description" content="Crea contraseñas seguras en tu navegador, sin registro.">
     <meta name="theme-color" content="#E4FDE1">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="index.css?v=2">
+    <script src="tema.js?v=2"></script>
 </head>
 <body>
     <main>
-        <h1>Creador de Contraseñas</h1>
+        <header>
+            <h1>Creador de Contraseñas</h1>
+            <button type="button" id="tema" class="tema"></button>
+        </header>
 
         <section class="panel" aria-label="Tu contraseña">
             <p id="clave" class="clave" translate="no"></p>
@@ -22,6 +26,7 @@
                 <div id="medidor" class="medidor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                 <span id="fuerza-texto"></span>
             </div>
+            <p class="tiempo">Tiempo para adivinarla: <span id="tiempo"></span></p>
 
             <div class="acciones">
                 <button type="button" id="copiar" class="principal">
@@ -34,15 +39,23 @@
         </section>
 
         <form id="opciones" autocomplete="off">
+            <fieldset class="campo">
+                <legend>Tipo de contraseña</legend>
+                <div class="modos">
+                    <label><input type="radio" name="modo" value="caracteres" checked><span><b>Caracteres</b> Para pegar desde tu gestor</span></label>
+                    <label><input type="radio" name="modo" value="frase"><span><b>Frase</b> Para recordar o escribir a mano</span></label>
+                </div>
+            </fieldset>
+
             <div class="campo">
                 <div class="fila">
-                    <label for="longitud">Longitud</label>
+                    <label for="longitud" id="longitud-nombre">Longitud</label>
                     <output id="longitud-valor" for="longitud">16</output>
                 </div>
                 <input type="range" id="longitud" min="8" max="64" value="16">
             </div>
 
-            <fieldset class="campo">
+            <fieldset class="campo" id="solo-caracteres">
                 <legend>Qué incluye</legend>
                 <div class="tipos">
                     <label><input type="checkbox" name="minusculas" checked><span>abc</span> Minúsculas</label>
@@ -53,14 +66,21 @@
                 <label class="suelto"><input type="checkbox" name="sinConfusos"> <span>Sin caracteres que se confunden <span class="nowrap">(0 O, 1 l I)</span></span></label>
             </fieldset>
 
+            <div class="campo" id="solo-frase" hidden>
+                <label class="suelto"><input type="checkbox" name="completar" checked> Con mayúsculas y un número (muchos sitios lo piden)</label>
+            </div>
+
             <div class="campo">
                 <label for="dato">Agrega un dato tuyo (opcional)</label>
                 <input type="text" id="dato" maxlength="30" placeholder="Luna" aria-describedby="dato-ayuda" autocapitalize="off" spellcheck="false">
-                <p id="dato-ayuda" class="ayuda">Un nombre, una mascota, un lugar. Se suma a los caracteres al azar y no cuenta para la fuerza, porque alguien podría adivinarlo.</p>
+                <p id="dato-ayuda" class="ayuda">Un nombre, una mascota, un lugar. Se suma a la parte al azar y no cuenta para la fuerza, porque alguien podría adivinarlo.</p>
             </div>
         </form>
 
-        <p class="consejo">Se crea en tu navegador y no se envía a ningún lado. Usa una distinta en cada sitio y guárdala en un gestor de contraseñas.</p>
+        <div class="consejo">
+            <p>Se crea en tu navegador y no se envía a ningún lado. Usa una distinta en cada sitio y guárdala en un gestor de contraseñas.</p>
+            <p class="ayuda">El tiempo es un promedio, si alguien probara un billón de contraseñas por segundo. Aquí solo se recuerdan tus opciones y el tema, nunca la contraseña ni tu dato.</p>
+        </div>
         <noscript><p>Activa JavaScript para crear contraseñas.</p></noscript>
     </main>
 
@@ -68,7 +88,8 @@
         <p>Creado por <a href="https://www.linkedin.com/in/rodrigo-andrés-yalibat-del-cid-38667b323" target="_blank" rel="noopener noreferrer">Rodrigo Yalibat</a>, estudiante de Ingeniería en Sistemas.</p>
     </footer>
 
-    <script src="generador.js"></script>
-    <script src="index.js"></script>
+    <script src="palabras.js?v=2"></script>
+    <script src="generador.js?v=2"></script>
+    <script src="index.js?v=2"></script>
 </body>
 </html>

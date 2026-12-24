@@ -2,6 +2,7 @@
 (function (raiz) {
     'use strict';
 
+    const PALABRAS = typeof module === 'object' ? require('./palabras.js') : raiz.PALABRAS;
     const GRUPOS = {
         minusculas: 'abcdefghijklmnopqrstuvwxyz',
         mayusculas: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
@@ -55,6 +56,44 @@
         };
     }
 
+    // Frase de palabras al azar, por ejemplo "Rueda-Fraude4-Pais".
+    function generarFrase(opciones) {
+        const total = opciones.palabras;
+        const partes = Array.from({ length: total }, () => PALABRAS[enteroAlAzar(PALABRAS.length)]);
+        let bits = total * Math.log2(PALABRAS.length);
+
+        if (opciones.completar) {
+            const elegida = enteroAlAzar(total);
+            partes[elegida] += enteroAlAzar(10);
+            // Las mayúsculas van siempre en el mismo sitio: no suman fuerza.
+            partes.forEach((parte, i) => { partes[i] = parte[0].toUpperCase() + parte.slice(1); });
+            bits += Math.log2(10 * total);
+        }
+
+        const dato = limpiarDato(opciones.dato || '');
+        if (dato) partes.splice(enteroAlAzar(total + 1), 0, dato);
+        return { texto: partes.join('-'), partes, dato, bits: Math.floor(bits) };
+    }
+
+    // Tiempo medio para adivinarla probando un billón (10^12) de claves por segundo.
+    function tiempo(bits) {
+        const segundos = 2 ** (bits - 1) / 1e12;
+        const anios = segundos / 31557600;
+        const contar = (n, uno, varios) => {
+            const entero = Math.round(n);
+            return entero === 1 ? `1 ${uno}` : `${entero} ${varios}`;
+        };
+        if (segundos < 1) return 'menos de un segundo';
+        if (segundos < 60) return contar(segundos, 'segundo', 'segundos');
+        if (segundos < 3600) return contar(segundos / 60, 'minuto', 'minutos');
+        if (segundos < 86400) return contar(segundos / 3600, 'hora', 'horas');
+        if (anios < 1) return contar(segundos / 86400, 'día', 'días');
+        if (anios < 1000) return contar(anios, 'año', 'años');
+        if (anios < 1e6) return `${Math.round(anios / 1000)} mil años`;
+        if (anios < 1e9) return contar(anios / 1e6, 'millón de años', 'millones de años');
+        return 'miles de millones de años';
+    }
+
     function nivel(bits) {
         if (bits < 50) return { puntos: 1, nombre: 'Débil' };
         if (bits < 70) return { puntos: 2, nombre: 'Aceptable' };
@@ -62,7 +101,7 @@
         return { puntos: 4, nombre: 'Muy fuerte' };
     }
 
-    const api = { GRUPOS, enteroAlAzar, limpiarDato, generar, nivel };
+    const api = { GRUPOS, enteroAlAzar, limpiarDato, generar, generarFrase, tiempo, nivel };
     if (typeof module === 'object') module.exports = api;
     else raiz.Generador = api;
 })(globalThis);

@@ -14,14 +14,37 @@
 }
 
 :root {
+    color-scheme: light;
+    --fondo: #E4FDE1;
+    --texto: #241715;
+    --acento: #AD2E24;
+    --panel: #241715;
+    --campo: #FFF;
+    --borde: #6B7F69;
+    --tenue: #6B6361;
     --menta: #E4FDE1;
-    --cafe: #241715;
     --rojo: #AD2E24;
     --rojo-oscuro: #8E231B;
     --naranja: #FF9F66;
     --verde: #74D68F;
     --linea: #A9C7A6;
     --mono: 'Atkinson Mono', ui-monospace, Consolas, monospace;
+}
+
+:root[data-tema='oscuro'] {
+    color-scheme: dark;
+    --fondo: #170E0D;
+    --texto: #E4FDE1;
+    --acento: #FF8B7B;
+    --panel: #2E1E1B;
+    --campo: #241715;
+    --borde: #8A7370;
+    --tenue: #B5A5A2;
+    --linea: #4A3835;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 * {
@@ -34,8 +57,8 @@ body {
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    background: var(--menta);
-    color: var(--cafe);
+    background: var(--fondo);
+    color: var(--texto);
     font: 400 1.0625rem/1.5 'Atkinson Next', system-ui, sans-serif;
 }
 
@@ -47,9 +70,17 @@ main {
     padding: clamp(1.5rem, 5vw, 3.5rem) 1.25rem 3rem;
 }
 
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
 h1 {
-    margin: 0 0 1.5rem;
-    color: var(--rojo);
+    margin: 0;
+    color: var(--acento);
     font-size: clamp(1.75rem, 6vw, 2.75rem);
     font-weight: 750;
     line-height: 1.1;
@@ -65,7 +96,7 @@ p {
 .panel {
     padding: clamp(1.25rem, 4vw, 2.25rem);
     border-radius: 1.25rem;
-    background: var(--cafe);
+    background: var(--panel);
     color: var(--menta);
 }
 
@@ -79,7 +110,13 @@ p {
 }
 
 .grupo {
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.clave.frase {
+    column-gap: 0;
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
 }
 
 .numero {
@@ -120,6 +157,10 @@ p {
     background: var(--verde);
 }
 
+.tiempo {
+    margin-top: 0.35rem;
+}
+
 .acciones {
     display: flex;
     gap: 0.75rem;
@@ -147,6 +188,26 @@ button {
 
 button:hover {
     background: #3A2825;
+}
+
+.tema {
+    flex: none;
+    min-height: 2.75rem;
+    border-color: var(--borde);
+    color: var(--texto);
+}
+
+.tema::before {
+    content: '';
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid;
+    border-radius: 50%;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+.tema:hover {
+    background: var(--linea);
 }
 
 button:active {
@@ -209,7 +270,7 @@ output {
 }
 
 input {
-    accent-color: var(--rojo);
+    accent-color: var(--acento);
 }
 
 [type='range'] {
@@ -225,11 +286,51 @@ input {
     outline-offset: 0;
 }
 
-[type='checkbox'] {
+[type='checkbox'],
+[type='radio'] {
     flex: none;
     width: 1.25rem;
     height: 1.25rem;
     margin: 0;
+}
+
+.modos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.modos label {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border: 2px solid var(--borde);
+    border-radius: 0.75rem;
+    cursor: pointer;
+}
+
+.modos label:has(:checked) {
+    border-color: var(--acento);
+    background: var(--campo);
+}
+
+.modos label:has(:focus-visible) {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
+}
+
+.modos input:focus-visible {
+    outline: none;
+}
+
+.modos input {
+    margin-top: 0.15rem;
+}
+
+.modos b {
+    display: block;
+    font-weight: 650;
 }
 
 .tipos {
@@ -253,7 +354,7 @@ input {
 .tipos span {
     padding: 0.1rem 0.45rem;
     border-radius: 0.35rem;
-    background: var(--cafe);
+    background: var(--panel);
     font-family: var(--mono);
 }
 
@@ -267,20 +368,24 @@ input {
     min-height: 3.25rem;
     margin: 0.5rem 0;
     padding: 0 1rem;
-    border: 2px solid #6B7F69;
+    border: 2px solid var(--borde);
     border-radius: 0.75rem;
-    background: #FFF;
+    background: var(--campo);
     color: inherit;
     font: inherit;
 }
 
 ::placeholder {
-    color: #6B6361;
+    color: var(--tenue);
     opacity: 1;
 }
 
 .ayuda {
     font-size: 1rem;
+}
+
+.consejo p + p {
+    margin-top: 0.75rem;
 }
 
 .consejo {
@@ -290,7 +395,7 @@ input {
 }
 
 :focus-visible {
-    outline: 3px solid var(--rojo);
+    outline: 3px solid var(--acento);
     outline-offset: 3px;
 }
 
@@ -300,7 +405,7 @@ input {
 
 footer {
     padding: 1.25rem;
-    background: var(--cafe);
+    background: var(--panel);
     color: var(--menta);
     text-align: center;
 }
@@ -322,6 +427,10 @@ a {
 }
 
 @media (max-width: 28rem) {
+    .modos label {
+        padding: 0.7rem 0.9rem;
+    }
+
     .tipos {
         column-gap: 0.5rem;
     }
@@ -334,5 +443,15 @@ a {
 @media (prefers-reduced-motion: reduce) {
     button {
         transition: none;
+    }
+}
+
+@media (max-width: 23rem) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    h1 {
+        flex-basis: 100%;
     }
 }
