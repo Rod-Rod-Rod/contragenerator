@@ -119,7 +119,11 @@
         for (const capa of [arriba, abajo, cae, llega]) capa.remove();
     }
 
-    // Si el dato es cierta hora, el tablero escribe otra cosa y después regresa a la contraseña.
+    function hallaronPuerta() {
+        try { return Number(localStorage.getItem('circunferencia-ruta')) >= 4; } catch { return false; }
+    }
+
+    // Con la puerta ya encontrada, si el dato es cierta hora el tablero suelta la frase que la abre.
     async function recibirHora() {
         const turno = ++escena;
         await pausa(700); // por si el dato sigue, como "3145"
@@ -128,7 +132,7 @@
         $('dato').blur();
         $('clave').scrollIntoView({ block: 'center', behavior: menosMovimiento.matches ? 'auto' : 'smooth' });
         document.body.classList.add('apagada');
-        for (const palabras of [['SON ', 'LAS ', '3:14'], ['LA ', 'PUERTA ', 'ESTÁ ', 'ABIERTA']]) {
+        for (const palabras of [['SON ', 'LAS ', '3:14'], ['SIEMPRE ', 'DICES ', 'QUE ', 'SÍ']]) {
             mostrar(palabras, anterior, true, true);
             anterior = palabras.join('');
             await pausa(3600);
@@ -136,15 +140,12 @@
         }
         $('dato').value = '';
         crear(true);
-        try {
-            const paso = Number(localStorage.getItem('circunferencia-paso')) || 0;
-            localStorage.setItem('circunferencia-paso', Math.max(paso, 3));
-        } catch { /* sin almacenamiento */ }
+        try { localStorage.setItem('circunferencia-ruta', 5); } catch { /* sin almacenamiento */ }
         const enlace = document.createElement('a');
         enlace.href = '../Rod-Rod-Rod/#puerta';
         enlace.textContent = 'Ir a la puerta';
         $('aviso').classList.remove('oculto');
-        $('aviso').replaceChildren('Alguien le quitó el seguro a la puerta. ', enlace);
+        $('aviso').replaceChildren('La frase es «siempre dices que sí». ', enlace);
     }
 
     function mostrarAyudaLongitud(dato) {
@@ -246,7 +247,7 @@
         if (control.name === 'modo') prepararModo();
         guardar();
         crear(control.id !== 'dato');
-        if (control.id === 'dato' && /^3:?14$/.test(control.value.trim())) recibirHora();
+        if (control.id === 'dato' && /^3:?14$/.test(control.value.trim()) && hallaronPuerta()) recibirHora();
     });
 
     // Al salir del campo, un número fuera de rango pasa al más cercano permitido.
