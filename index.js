@@ -12,6 +12,7 @@
     };
     let actual = '';
     let temporizador;
+    let escena = 0;
 
     const modo = () => formulario.elements.modo.value;
 
@@ -60,10 +61,10 @@
     const pausa = (ms) => new Promise((listo) => setTimeout(listo, ms));
 
     // En modo frase cada grupo es una palabra, para no cortarla entre dos líneas.
-    function mostrar(grupos, anterior, animar) {
+    function mostrar(grupos, anterior, animar, enPalabras = modo() === 'frase') {
         const antes = [...anterior];
         const letras = [];
-        $('clave').classList.toggle('frase', modo() === 'frase');
+        $('clave').classList.toggle('frase', enPalabras);
         $('clave').replaceChildren(...grupos.map((texto) => {
             const grupo = document.createElement('span');
             grupo.className = 'grupo';
@@ -118,6 +119,34 @@
         for (const capa of [arriba, abajo, cae, llega]) capa.remove();
     }
 
+    // Si el dato es cierta hora, el tablero escribe otra cosa y después regresa a la contraseña.
+    async function recibirHora() {
+        const turno = ++escena;
+        await pausa(700); // por si el dato sigue, como "3145"
+        if (turno !== escena) return;
+        let anterior = '';
+        $('dato').blur();
+        $('clave').scrollIntoView({ block: 'center', behavior: menosMovimiento.matches ? 'auto' : 'smooth' });
+        document.body.classList.add('apagada');
+        for (const palabras of [['SON ', 'LAS ', '3:14'], ['LA ', 'PUERTA ', 'ESTÁ ', 'ABIERTA']]) {
+            mostrar(palabras, anterior, true, true);
+            anterior = palabras.join('');
+            await pausa(3600);
+            if (turno !== escena) return;
+        }
+        $('dato').value = '';
+        crear(true);
+        try {
+            const paso = Number(localStorage.getItem('circunferencia-paso')) || 0;
+            localStorage.setItem('circunferencia-paso', Math.max(paso, 3));
+        } catch { /* sin almacenamiento */ }
+        const enlace = document.createElement('a');
+        enlace.href = '../Rod-Rod-Rod/#puerta';
+        enlace.textContent = 'Ir a la puerta';
+        $('aviso').classList.remove('oculto');
+        $('aviso').replaceChildren('Alguien le quitó el seguro a la puerta. ', enlace);
+    }
+
     function mostrarAyudaLongitud(dato) {
         const { min, max, unidad } = MODOS[modo()];
         $('longitud-ayuda').textContent = `De ${min} a ${max} ${unidad}.${dato ? ` Tu dato se suma aparte: +${dato.length} caracteres.` : ''}`;
@@ -132,6 +161,8 @@
     }
 
     function crear(animar) {
+        escena++;
+        document.body.classList.remove('apagada');
         const esFrase = modo() === 'frase';
         const cantidad = MODOS[modo()].valor;
         const opciones = { longitud: cantidad, palabras: cantidad, dato: $('dato').value };
@@ -215,6 +246,7 @@
         if (control.name === 'modo') prepararModo();
         guardar();
         crear(control.id !== 'dato');
+        if (control.id === 'dato' && /^3:?14$/.test(control.value.trim())) recibirHora();
     });
 
     // Al salir del campo, un número fuera de rango pasa al más cercano permitido.

@@ -496,6 +496,18 @@ a {
     pointer-events: none;
 }
 
+/* Se apaga todo menos el tablero. */
+main > *,
+.panel > * {
+    transition: opacity 0.6s;
+}
+
+.apagada main > :not(.panel),
+.apagada .panel > :not(.clave),
+.apagada footer {
+    opacity: 0.12;
+}
+
 @media (max-width: 40rem) {
     .clave {
         --por-fila: 8;

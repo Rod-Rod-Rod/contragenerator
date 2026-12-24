@@ -29,13 +29,3 @@ node --test
 ```
 
 Fuentes: Atkinson Hyperlegible Next y Mono, con licencia SIL OFL (`fuentes/LICENSE.txt`).
-
-## Una ficha
-
-<details>
-<summary>Alguien la dejó aquí</summary>
-
-Tiene grabado un **1**. Va en medio.
-
-La última está debajo de [la mesa de Circunferencia](https://rod-rod-rod.github.io/Rod-Rod-Rod/repos.html#desarrollo).
-</details>
