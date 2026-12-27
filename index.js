@@ -78,15 +78,15 @@
             }
             return grupo;
         }));
-        if (!animar || menosMovimiento.matches) return;
-        const retraso = Math.min(45, 800 / letras.length);
-        letras.forEach(([letra, caracter], i) => voltear(letra, antes[i] || '', caracter, i * retraso));
+        if (!animar || (menosMovimiento.matches && animar !== 'pedida')) return;
+        letras.forEach(([letra, caracter], i) => voltear(letra, antes[i] || '', caracter));
     }
 
-    // La mitad de arriba cae y descubre la letra nueva. Pasa por dos al azar antes de llegar.
-    async function voltear(letra, inicio, final, espera) {
-        const muestra = Object.values(Generador.GRUPOS).join('');
-        const alAzar = () => muestra[Generador.enteroAlAzar(muestra.length)];
+    // Como en los tableros de aeropuerto: todas giran a la vez, pasan sus hojas en orden y frenan en la suya.
+    const TAMBOR = Object.values(Generador.GRUPOS).join('');
+    const HOJA = 75;
+
+    async function voltear(letra, inicio, final) {
         const poner = (capa, caracter) => {
             capa.dataset.letra = caracter;
             capa.classList.remove('numero', 'texto', 'simbolo');
@@ -100,20 +100,24 @@
         });
         letra.classList.add('girando');
         letra.append(arriba, abajo, cae, llega);
-        await pausa(espera);
 
+        // Cada una da entre 3 y 5 vueltas antes de la suya, para que no frenen todas juntas.
+        const vueltas = 3 + Generador.enteroAlAzar(3);
+        const lugar = Math.max(0, TAMBOR.indexOf(final));
         let vieja = inicio;
-        for (const [nueva, duracion] of [[alAzar(), 170], [alAzar(), 200], [final, 380]]) {
+        for (let faltan = vueltas; faltan >= 0; faltan--) {
             if (!letra.isConnected) return; // ya se creó otra contraseña
+            const nueva = faltan ? TAMBOR[(lugar - faltan + TAMBOR.length) % TAMBOR.length] : final;
             poner(arriba, nueva);
             poner(abajo, vieja);
             poner(cae, vieja);
             poner(llega, nueva);
-            const media = duracion / 2;
-            cae.animate({ transform: ['perspective(8em) rotateX(0)', 'perspective(8em) rotateX(-90deg)'] },
-                { duration: media, easing: 'ease-in', fill: 'both' });
-            await llega.animate({ transform: ['perspective(8em) rotateX(90deg)', 'perspective(8em) rotateX(0)'] },
-                { duration: media, delay: media, easing: 'ease-out', fill: 'both' }).finished;
+            cae.animate({ transform: ['perspective(5em) rotateX(0)', 'perspective(5em) rotateX(-90deg)'], backgroundColor: ['#3F2B27', '#150C0A'] },
+                { duration: HOJA / 2, easing: 'ease-in', fill: 'both' });
+            // La última rebota un poco al caer.
+            const giros = faltan ? [90, 0] : [90, 0, 24, 0];
+            await llega.animate({ transform: giros.map((grados) => `perspective(5em) rotateX(${grados}deg)`), backgroundColor: ['#5A4039', '#33221F'] },
+                { duration: faltan ? HOJA / 2 : 170, delay: HOJA / 2, easing: 'ease-out', fill: 'both' }).finished;
             vieja = nueva;
         }
         letra.classList.remove('girando');
@@ -237,7 +241,7 @@
         }
     });
 
-    $('otra').addEventListener('click', () => crear(true));
+    $('otra').addEventListener('click', () => crear('pedida')); // si lo pide, gira aunque el equipo tenga menos movimiento
     formulario.addEventListener('submit', (evento) => evento.preventDefault());
     formulario.addEventListener('input', (evento) => {
         const control = evento.target;
