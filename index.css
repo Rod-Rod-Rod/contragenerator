@@ -53,18 +53,31 @@ body {
 main {
     flex: 1;
     width: 100%;
-    max-width: 47rem;
+    max-width: 66rem;
     margin: 0 auto;
-    padding: clamp(1.5rem, 5vw, 3.5rem) 1.25rem 3rem;
+    padding: clamp(1.5rem, 4vw, 3rem) 1.25rem 3rem;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+header p {
+    text-wrap: balance;
 }
 
 h1 {
-    margin: 0 0 1.5rem;
+    margin: 0;
     color: var(--acento);
-    font-size: clamp(1.75rem, 6vw, 2.75rem);
+    font-size: clamp(1.85rem, 5vw, 3.25rem);
     font-weight: 750;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
     text-wrap: balance;
 }
 
@@ -74,17 +87,18 @@ p {
 
 /* Contraseña */
 .panel {
-    padding: clamp(1.25rem, 4vw, 2.25rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--linea);
     border-radius: 1.25rem;
-    background: var(--panel);
+    background: #0D0706;
     color: var(--menta);
 }
 
 .clave {
     --por-fila: 16;
-    --alto: 1.5em;
+    --alto: 1.6em;
     margin: 0 -2px;
-    font: 500 clamp(1.6rem, 4.4vw, 2.1rem)/1.5 var(--mono);
+    font: 500 clamp(1.6rem, 4.3vw, 2.75rem)/1.6 var(--mono);
 }
 
 .grupo {
@@ -105,7 +119,7 @@ p {
 }
 
 .clave.frase {
-    font-size: clamp(1.15rem, 5.2vw, 1.75rem);
+    font-size: clamp(1.15rem, 4.3vw, 2.5rem);
 }
 
 .frase .grupo {
@@ -182,22 +196,24 @@ p {
 }
 
 .fuerza {
-    display: grid;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-    font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 2rem;
+    margin-top: 0.6rem;
 }
 
 .medidor {
     display: flex;
     gap: 0.35rem;
+    margin-top: 1.5rem;
 }
 
 .medidor i {
     flex: 1;
-    height: 0.5rem;
+    height: 0.4rem;
     border-radius: 1rem;
-    background: #5A4643;
+    background: #3A2825;
 }
 
 .medidor[data-puntos='1'] { --nivel: #FF6B5E; }
@@ -218,10 +234,6 @@ p {
 .medidor[data-puntos='7'] i:nth-child(-n+7),
 .medidor[data-puntos='8'] i:nth-child(-n+8) {
     background: var(--nivel);
-}
-
-.tiempo {
-    margin-top: 0.1rem;
 }
 
 .acciones {
@@ -258,6 +270,7 @@ button:active {
 }
 
 .principal {
+    flex: 2;
     border-color: var(--rojo);
     background: var(--rojo);
     color: #FFF;
@@ -283,17 +296,18 @@ button:active {
 form {
     display: grid;
     gap: 2rem;
-    margin-top: 2.25rem;
+    margin-top: 2.5rem;
 }
 
-.juntos {
-    display: grid;
-    gap: 2rem;
-}
+@media (min-width: 52rem) {
+    form {
+        grid-template-columns: 5fr 7fr;
+        gap: 2.25rem 3.5rem;
+    }
 
-@media (min-width: 40rem) {
-    .juntos {
-        grid-template-columns: 11rem 1fr;
+    .incluye,
+    .propio {
+        grid-column: 1 / -1;
     }
 }
 
@@ -314,14 +328,6 @@ input {
     accent-color: var(--acento);
 }
 
-[type='checkbox'],
-[type='radio'] {
-    flex: none;
-    width: 1.25rem;
-    height: 1.25rem;
-    margin: 0;
-}
-
 /* Interruptor de dos mitades: el fondo se desliza hacia la opción elegida. */
 .modos {
     position: relative;
@@ -329,7 +335,7 @@ input {
     grid-template-columns: 1fr 1fr;
     margin-top: 0.75rem;
     padding: 0.3rem;
-    border: 2px solid var(--borde);
+    border: 2px solid var(--linea);
     border-radius: 0.9rem;
     background: var(--campo);
 }
@@ -339,7 +345,7 @@ input {
     position: absolute;
     inset: 0.3rem 50% 0.3rem 0.3rem;
     border-radius: 0.6rem;
-    background: var(--rojo);
+    background: var(--menta);
     transition: transform 0.25s ease;
 }
 
@@ -357,7 +363,7 @@ input {
 }
 
 .modos label:has(:checked) {
-    color: #FFF;
+    color: var(--fondo);
 }
 
 .modos label:has(:focus-visible) {
@@ -375,42 +381,74 @@ input {
     cursor: pointer;
 }
 
-.modo-ayuda {
-    margin-top: 0.5rem;
-}
-
-.tipos {
+/* Teclas: encendidas usan el color de sus caracteres en el tablero. */
+.teclas {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 1.5rem;
-    margin-top: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+    gap: 0.6rem;
+    margin-top: 0.75rem;
 }
 
-.tipos label,
-.campo > .suelto {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    min-height: 2.75rem;
-    font-weight: 400;
+.teclas label {
+    --color: var(--menta);
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.35rem;
+    min-height: 6.6rem;
+    padding: 0.5rem 0.25rem;
+    border: 2px solid var(--linea);
+    border-radius: 0.75rem;
+    color: var(--tenue);
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.teclas label:has(.numero) {
+    --color: var(--naranja);
+}
+
+.teclas label:has(.simbolo) {
+    --color: var(--verde);
+}
+
+.teclas label:has(:checked) {
+    border-color: var(--color);
+    background: var(--panel);
+    color: var(--texto);
+}
+
+.teclas label:has(:focus-visible) {
+    outline: 3px solid var(--texto);
+    outline-offset: 3px;
+}
+
+.teclas input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
     cursor: pointer;
 }
 
-.tipos p {
-    align-self: center;
-    margin: 0.25rem 0;
+.teclas span {
+    color: var(--tenue);
+    font: 500 1.6rem/1.2 var(--mono);
 }
 
-/* Cada muestra usa el color de sus caracteres en la contraseña. */
-.tipos span {
-    padding: 0.1rem 0.45rem;
-    border-radius: 0.35rem;
-    background: var(--panel);
-    font-family: var(--mono);
+.teclas :checked + span {
+    color: var(--color);
 }
 
-.tipos span:not([class]) {
-    color: var(--menta);
+.teclas label:not(:has(:checked)) span {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
 }
 
 [type='text'],
@@ -427,9 +465,38 @@ input {
     font: inherit;
 }
 
+.largo {
+    display: grid;
+    grid-template-columns: 1fr 5.5rem;
+    align-items: center;
+    column-gap: 1rem;
+}
+
 [type='number'] {
-    max-width: 9rem;
+    min-height: 3rem;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-size: 1.35rem;
     font-weight: 650;
+    appearance: textfield;
+}
+
+[type='number']::-webkit-inner-spin-button {
+    display: none;
+}
+
+[type='range'] {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 2.75rem;
+    margin: 0;
+    cursor: pointer;
+}
+
+.largo .ayuda {
+    grid-column: 1 / -1;
+    margin: 0;
 }
 
 [aria-invalid] {
@@ -442,6 +509,8 @@ input {
 }
 
 .ayuda {
+    margin-top: 0.6rem;
+    color: #CDBFBB;
     font-size: 1rem;
 }
 
@@ -457,10 +526,6 @@ summary {
 
 details p {
     margin-top: 0.5rem;
-}
-
-.consejo p + p {
-    margin-top: 0.75rem;
 }
 
 .consejo {
@@ -479,9 +544,7 @@ details p {
 }
 
 footer {
-    padding: 1.25rem;
-    background: var(--panel);
-    color: var(--menta);
+    padding: 0 1.25rem 2rem;
     text-align: center;
 }
 
@@ -552,60 +615,27 @@ main > *,
         padding: 1.25rem 1rem 2.5rem;
     }
 
-    h1 {
-        margin-bottom: 1rem;
-    }
-
     .panel {
         padding: 1rem;
     }
 
-    form,
-    .juntos {
-        gap: 1.75rem;
+    /* Así la frase de una sola vez no deja una palabra sola en su línea. */
+    .apagada .clave.frase {
+        font-size: clamp(1.15rem, 5.9vw, 2.2rem);
     }
 
-    /* La cantidad queda al lado de su nombre. */
-    .juntos > .campo:first-child {
-        display: grid;
-        grid-template-columns: 1fr 6rem;
-        align-items: center;
+    .teclas {
+        grid-template-columns: repeat(6, 1fr);
     }
 
-    [type='number'] {
-        grid-area: 1 / 2 / 3 / 3;
-        margin: 0;
-        text-align: center;
-        font-size: 1.35rem;
+    .teclas label {
+        grid-column: span 2;
+        min-height: 5.75rem;
     }
 
-    /* Botones completos para tocar con el dedo. */
-    .tipos {
-        gap: 0.5rem;
-        margin: 0.75rem 0 0.5rem;
-    }
-
-    .tipos label,
-    .campo > .suelto {
-        min-height: 3.25rem;
-        padding: 0.5rem 0.75rem;
-        border: 2px solid var(--linea);
-        border-radius: 0.75rem;
-        background: var(--campo);
-    }
-
-    .tipos label:has(:checked),
-    .campo > .suelto:has(:checked) {
-        border-color: var(--borde);
-        background: var(--panel);
-    }
-
-    .tipos span {
-        display: none;
-    }
-
-    .campo > .suelto {
-        margin-bottom: 0.75rem;
+    /* Con cinco, las dos últimas llenan su fila. En frase solo hay dos. */
+    .teclas label:nth-last-child(-n + 3) {
+        grid-column: span 3;
     }
 }
 

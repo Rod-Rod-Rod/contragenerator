@@ -49,6 +49,7 @@
         control.min = min;
         control.max = max;
         control.value = valor;
+        Object.assign($('deslizar'), { min, max, value: valor });
         $('longitud-nombre').textContent = nombre;
         for (const parte of formulario.querySelectorAll('[data-solo]')) {
             parte.hidden = parte.dataset.solo !== modo();
@@ -220,6 +221,8 @@
         const texto = actual;
         const copiado = await copiarTexto(texto);
         if (texto !== actual) return;
+        // La de una sola vez se va en cuanto se copia y todo vuelve a la normalidad.
+        if (copiado && document.body.classList.contains('unica')) crear(true);
         clearTimeout(temporizador);
         $('aviso').classList.toggle('oculto', copiado); // el botón ya dice "Copiada"
         $('copiar-texto').textContent = copiado ? 'Copiada' : 'Copiar';
@@ -228,7 +231,6 @@
             : 'No se pudo copiar. Selecciona la contraseña y cópiala a mano.';
         if (copiado) {
             temporizador = setTimeout(() => {
-                if (document.body.classList.contains('unica')) return crear(true);
                 $('copiar-texto').textContent = 'Copiar';
                 $('aviso').textContent = '';
             }, 2500);
@@ -252,10 +254,12 @@
                 return;
             }
             MODOS[modo()].valor = Number(control.value);
+            $('deslizar').value = control.value;
         }
+        if (control.id === 'deslizar') MODOS[modo()].valor = Number($('longitud').value = control.value);
         if (control.name === 'modo') prepararModo();
         guardar();
-        crear(control.id !== 'dato');
+        crear(!['dato', 'deslizar'].includes(control.id));
         if (control.id === 'dato' && esTextoDeCarta(control.value)) recibirTexto();
     });
 
@@ -267,7 +271,7 @@
         if (control.value) {
             ajuste.valor = Math.min(ajuste.max, Math.max(ajuste.min, Math.round(Number(control.value))));
         }
-        control.value = ajuste.valor;
+        control.value = $('deslizar').value = ajuste.valor;
         guardar();
         crear();
     });

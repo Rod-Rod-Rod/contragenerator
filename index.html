@@ -13,26 +13,29 @@
     <meta property="og:url" content="https://rod-rod-rod.github.io/contragenerator/">
     <meta property="og:title" content="Creador de Contraseñas">
     <meta property="og:description" content="Crea contraseñas seguras en tu navegador, sin registro.">
-    <meta property="og:image" content="https://rod-rod-rod.github.io/contragenerator/vista.jpg">
+    <meta property="og:image" content="https://rod-rod-rod.github.io/contragenerator/vista.jpg?v=2">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Creador de Contraseñas con una contraseña en un tablero">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="index.css?v=13">
+    <link rel="stylesheet" href="index.css?v=14">
 </head>
 <body>
     <main>
-        <h1>Creador de Contraseñas</h1>
+        <header>
+            <h1>Creador de Contraseñas</h1>
+            <p>Se crea en tu navegador y no se envía a ningún lado.</p>
+        </header>
 
         <section class="panel" aria-label="Tu contraseña">
             <p id="clave" class="clave" translate="no"></p>
 
+            <div id="medidor" class="medidor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="fuerza">
-                <div id="medidor" class="medidor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <span id="fuerza-texto"></span>
+                <strong id="fuerza-texto"></strong>
+                <p>Tiempo para adivinarla: <span id="tiempo"></span></p>
             </div>
-            <p class="tiempo">Tiempo para adivinarla: <span id="tiempo"></span></p>
 
             <div class="acciones">
                 <button type="button" id="copiar" class="principal">
@@ -51,35 +54,33 @@
                     <label><input type="radio" name="modo" value="caracteres" checked> Caracteres</label>
                     <label><input type="radio" name="modo" value="frase"> Frase</label>
                 </div>
-                <p class="ayuda modo-ayuda" data-solo="caracteres">Para pegar desde tu gestor de contraseñas.</p>
-                <p class="ayuda modo-ayuda" data-solo="frase" hidden>Para recordar o escribir a mano.</p>
+                <p class="ayuda" data-solo="caracteres">Para pegar desde tu gestor de contraseñas.</p>
+                <p class="ayuda" data-solo="frase" hidden>Para recordar o escribir a mano.</p>
             </fieldset>
 
-            <div class="juntos">
-                <div class="campo">
-                    <label for="longitud" id="longitud-nombre">Longitud</label>
-                    <input type="number" id="longitud" min="8" max="64" value="16" step="1" inputmode="numeric" aria-describedby="longitud-ayuda">
-                    <p id="longitud-ayuda" class="ayuda"></p>
-                </div>
-
-                <fieldset class="campo">
-                    <legend>Qué incluye</legend>
-                    <div class="tipos">
-                        <label data-solo="caracteres"><input type="checkbox" name="minusculas" checked><span>abc</span> Minúsculas</label>
-                        <label data-solo="caracteres"><input type="checkbox" name="mayusculas" checked><span>ABC</span> Mayúsculas</label>
-                        <label data-solo="caracteres"><input type="checkbox" name="numeros" checked><span class="numero">123</span> Números</label>
-                        <label data-solo="caracteres"><input type="checkbox" name="simbolos" checked><span class="simbolo">#$&amp;</span> Símbolos</label>
-                        <label><input type="checkbox" name="especiales" checked><span>ñá¿</span> Especiales</label>
-                        <p>ñ, tildes, ü, ç, ¿ y ¡. Quítalos si un sitio no los acepta.</p>
-                    </div>
-                    <label class="suelto" data-solo="frase" hidden><input type="checkbox" name="completar" checked> Mayúsculas y un número (muchos sitios lo piden)</label>
-                </fieldset>
+            <div class="campo largo">
+                <label for="longitud" id="longitud-nombre">Longitud</label>
+                <input type="number" id="longitud" min="8" max="64" value="16" step="1" inputmode="numeric" aria-describedby="longitud-ayuda">
+                <input type="range" id="deslizar" min="8" max="64" value="16" aria-labelledby="longitud-nombre">
+                <p id="longitud-ayuda" class="ayuda"></p>
             </div>
 
-            <div class="campo">
+            <fieldset class="campo incluye">
+                <legend>Qué incluye</legend>
+                <div class="teclas">
+                    <label data-solo="caracteres"><input type="checkbox" name="minusculas" checked><span>abc</span> Minúsculas</label>
+                    <label data-solo="caracteres"><input type="checkbox" name="mayusculas" checked><span>ABC</span> Mayúsculas</label>
+                    <label data-solo="caracteres"><input type="checkbox" name="numeros" checked><span class="numero">123</span> Números</label>
+                    <label data-solo="caracteres"><input type="checkbox" name="simbolos" checked><span class="simbolo">#$&amp;</span> Símbolos</label>
+                    <label data-solo="frase" hidden><input type="checkbox" name="completar" checked><span>A1</span> Mayúsculas y un número</label>
+                    <label><input type="checkbox" name="especiales" checked><span>ñá¿</span> Especiales</label>
+                </div>
+            </fieldset>
+
+            <div class="campo propio">
                 <label for="dato">Agrega un dato tuyo (opcional)</label>
                 <input type="text" id="dato" maxlength="30" placeholder="Luna" aria-describedby="dato-ayuda" autocapitalize="off" spellcheck="false">
-                <p id="dato-ayuda" class="ayuda">Un nombre, una mascota, un lugar. Se suma a la parte al azar y no cuenta para la fuerza, porque alguien podría adivinarlo.</p>
+                <p id="dato-ayuda" class="ayuda">Un nombre, una mascota, un lugar. No cuenta para la fuerza, porque alguien podría adivinarlo.</p>
             </div>
         </form>
 
@@ -90,10 +91,7 @@
             <p>Es una estimación. No sirve de nada si la repites en otro sitio y se filtra, o si la escribes en una página falsa.</p>
         </details>
 
-        <div class="consejo">
-            <p>Se crea en tu navegador y no se envía a ningún lado. Usa una distinta en cada sitio y guárdala en un gestor de contraseñas.</p>
-            <p>Aquí solo se recuerdan tus opciones, nunca la contraseña ni tu dato.</p>
-        </div>
+        <p class="consejo">Usa una distinta en cada sitio y guárdala en un gestor de contraseñas. Aquí solo se recuerdan tus opciones, nunca la contraseña ni tu dato.</p>
         <noscript><p>Activa JavaScript para crear contraseñas.</p></noscript>
     </main>
 
@@ -103,6 +101,6 @@
 
     <script src="palabras.js?v=9"></script>
     <script src="generador.js?v=10"></script>
-    <script src="index.js?v=15"></script>
+    <script src="index.js?v=16"></script>
 </body>
 </html>
